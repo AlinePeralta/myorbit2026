@@ -10,6 +10,8 @@
     <link rel="stylesheet" href="https://serti-static.s3.us-east-1.amazonaws.com/MyOrbit/css/bootstrap-grid.min.css" />
     <link rel="stylesheet" href="https://serti-static.s3.us-east-1.amazonaws.com/MyOrbit/css/main.min.css" />
     <script src="js/app.js" defer></script>
+    <script src="js/vendor/chart.umd.min.js" defer></script>
+    <script src="js/weekly-report.js" defer></script>
   </head>
   <body class="">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -38,8 +40,13 @@
             </button>
           </div>
           <section class="report-summary panel" aria-label="Reported activity summary">
-            <div class="total-ring" role="img" aria-label="60 minutes total time">
-              <div><strong>60 min</strong><span>Total time</span></div>
+            <div class="report-chart total-ring">
+              <canvas id="summary-chart" role="img" aria-label="Total time in activities"
+                ><span>See the activity totals alongside the chart.</span></canvas
+              >
+              <div class="report-chart-center">
+                <strong id="summary-minutes">60 min</strong><span>Total time</span>
+              </div>
             </div>
             <div class="report-totals">
               <div class="report-total">
@@ -47,14 +54,14 @@
                   ><svg class="icon" aria-hidden="true">
                     <use href="assets/icons.svg#report"></use></svg
                 ></span>
-                <div><strong>1</strong><span>Activity</span></div>
+                <div><strong id="summary-activities">1</strong><span>Activity</span></div>
               </div>
               <div class="report-total">
                 <span class="flow-icon"
                   ><svg class="icon" aria-hidden="true">
                     <use href="assets/icons.svg#clock"></use></svg
                 ></span>
-                <div><strong>60 min</strong><span>Time in activities</span></div>
+                <div><strong id="summary-time">60 min</strong><span>Time in activities</span></div>
               </div>
             </div>
           </section>
@@ -66,21 +73,22 @@
               >Activities in minutes
             </h2>
             <div class="breakdown-content">
-              <figure
-                class="breakdown-figure"
-                aria-label="Activity distribution: 420 minutes total. Values are listed in the adjacent table."
-              >
-                <div
-                  class="distribution-ring"
-                  role="img"
-                  aria-label="Play time 45 percent, arts and crafts 25 percent, story time 15 percent, outdoor play 10 percent, music and movement 5 percent"
-                >
-                  <div><strong>420 min</strong><span>Total</span></div>
+              <figure class="breakdown-figure">
+                <div class="report-chart distribution-ring">
+                  <canvas
+                    id="activities-chart"
+                    role="img"
+                    aria-label="Activity distribution. Values are listed in the adjacent table."
+                    ><span>See the activity table alongside the chart.</span></canvas
+                  >
+                  <div class="report-chart-center">
+                    <strong id="activities-total">420 min</strong><span>Total</span>
+                  </div>
                 </div>
               </figure>
               <table class="report-legend">
                 <caption class="sr-only">
-                  Activity minutes and share, total 420 minutes
+                  Activity minutes and share
                 </caption>
                 <thead class="sr-only">
                   <tr>
@@ -88,7 +96,7 @@
                     <th scope="col">Time and share</th>
                   </tr>
                 </thead>
-                <tbody>
+                <tbody id="report-legend-body">
                   <tr>
                     <th scope="row">
                       <span class="legend-key key-play" aria-hidden="true"></span>Play time
@@ -97,7 +105,7 @@
                   </tr>
                   <tr>
                     <th scope="row">
-                      <span class="legend-key key-arts" aria-hidden="true"></span>Arts & crafts
+                      <span class="legend-key key-arts" aria-hidden="true"></span>Arts &amp; crafts
                     </th>
                     <td>105 min (25%)</td>
                   </tr>
@@ -115,7 +123,8 @@
                   </tr>
                   <tr>
                     <th scope="row">
-                      <span class="legend-key key-music" aria-hidden="true"></span>Music & movement
+                      <span class="legend-key key-music" aria-hidden="true"></span>Music &amp;
+                      movement
                     </th>
                     <td>21 min (5%)</td>
                   </tr>
